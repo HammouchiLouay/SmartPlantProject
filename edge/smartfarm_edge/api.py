@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 from smartfarm_edge.schema import ImageOut, ReadingOut
 from smartfarm_edge.service import EdgeService
@@ -14,6 +15,11 @@ svc = EdgeService()
 @app.on_event("startup")
 def _startup() -> None:
     svc.run_background()
+
+
+@app.get("/")
+def root():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
